@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/users_db
+    username: admin
+    password: admin
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+    show-sql: true
+
+
+app:
+  security:
+    jwt:
+      issuer: user-service
+      secret: ${JWT_SECRET}
+      access-token-minutes: 60
+
+logging:
+  level:
+    org.springframework.security: DEBUG
